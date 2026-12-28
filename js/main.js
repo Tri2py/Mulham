@@ -1088,100 +1088,7 @@ jQuery(function ($) {
         }, 400);
 
         // Page Unloading
-        template.checkImageURL = function (url) {
-            return /\.(jpg|jpeg|png|webp|avif|gif|svg)$/.test(url);
-        }
-        template.checkURL = function (el) {
-            let $el;
-
-            if (el instanceof jQuery) {
-                $el = el;
-            } else {
-                $el = jQuery(el);
-            }
-
-            let this_href = $el.attr('href'),
-                result = true;
-
-            if (this_href.indexOf('javascript') === 0) {
-                result = false;
-            } else if (this_href === '#') {
-                result = false;
-            } else if ($el.attr('target') && '_blank' === $el.attr('target')) {
-                result = false;
-            } else if (this_href.indexOf('elementor-action') > -1) {
-                result = false;
-            } else if ($el.is('[download]')) {
-                result = false;
-            } else if (this_href.indexOf('tel:') > -1 || this_href.indexOf('mailto:') > -1) {
-                result = false;
-            } else if ($el.attr('data-elementor-open-lightbox') === 'yes') {
-                result = false;
-            } else if ($el.is('#cancel-comment-reply-link')) {
-                result = false;
-            } else if (template.checkImageURL(this_href)) {
-                result = false;
-            } else {
-                jQuery(bringer_config.linksException).each(function () {
-                    if ($el.is(this)) {
-                        result = false;
-                    }
-                });
-            }
-
-            return result;
-        }
-        template.unloading = function (new_url = '') {
-            jQuery('body').addClass('is-unloading');
-
-            const unload_item = function (_this) {
-                _this.classList.add('is-unloading');
-            }
-            const unload_content = function () {
-                if (jQuery('[data-unload]').length) {
-                    jQuery('[data-unload]').each(function () {
-                        let _this = this;
-                        core.threshold_observer.unobserve(this);
-                        if (this.getAttribute('data-delay') !== null) {
-                            setTimeout(function () {
-                                unload_item(_this);
-                            }, parseInt(this.getAttribute('data-delay'), 10), _this);
-                        } else {
-                            unload_item(this);
-                        }
-                    });
-                    setTimeout(function () {
-                        jQuery('body').removeClass('is-loaded').addClass('is-loading');
-                    }, 200);
-                } else {
-                    jQuery('body').removeClass('is-loaded').addClass('is-loading');
-                }
-            }
-            // Delay for unloading content
-            let unload_delay = 0;
-
-            // Unload Header
-            if (core.$dom.header.hasClass('in-view') && core.$dom.header.is('[data-unload]')) {
-                unload_delay = 150;
-                core.$dom.header.addClass('is-unloading');
-            }
-            // Unload Footer
-            if (core.$dom.footer.hasClass('in-view') && core.$dom.footer.is('[data-unload]')) {
-                unload_delay = 150;
-                core.$dom.footer.addClass('is-unloading');
-            }
-            // Unload Content;
-            setTimeout(unload_content, unload_delay);
-
-            // Go to URL
-            if (new_url.length) {
-                setTimeout(function () {
-                    window.location = new_url;
-                }, 500, new_url);
-            }
-        }
-
-        // Link Click Event
+        // Let the browser handle page navigation without an artificial delay.
         jQuery(document).on('click', 'a[href]', function (e) {
             if (e.isDefaultPrevented() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             if (this.getAttribute('href').indexOf('#') > -1 && this.getAttribute('href').length > 1) {
@@ -1195,22 +1102,6 @@ jQuery(function ($) {
                         core.scrollToElement(jQuery(this.hash), true, origin);
                     }
                 }
-            } else {
-                if (template.checkURL(this)) {
-                    e.preventDefault();
-                    if (this.getAttribute('data-unload') !== null) {
-                        this.classList.add('is-unloading');
-                    }
-                    jQuery(this).parents('[data-unload]').addClass('is-unloading');
-                    template.unloading(this.getAttribute('href'));
-                }
-            }
-        });
-
-        // Restore the page after back/forward navigation.
-        jQuery(window).on('pageshow', function (event) {
-            if (jQuery('body').hasClass('is-unloading')) {
-                location.reload();
             }
         });
     }
@@ -1288,23 +1179,18 @@ jQuery(function ($) {
         // Portfolio Modal
         PortfolioModal();
 
-        // Loading and Unloading Animation
-        setTimeout(function () {
-            InitAnimation();
-        }, 300);
+        InitAnimation();
+        Layout();
     });
 
-    // Window Events
-    $(window).on('load', function () {
-        Layout();
-        setTimeout(function () {
-            jQuery(window).trigger('resize');
-        }, 500);
-    }).on('resize', function () {
-        Layout();
-        setTimeout(function () {
-            jQuery(window).trigger('resize');
-        }, 100);
+    // Never dispatch resize from a resize listener.
+    let layoutFrame;
+    $(window).on('load resize', function () {
+        if (layoutFrame) return;
+        layoutFrame = requestAnimationFrame(() => {
+            layoutFrame = null;
+            Layout();
+        });
     });
 
     // Portfolio Modal Function

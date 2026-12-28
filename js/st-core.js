@@ -151,11 +151,6 @@ class ST_Core {
         this.init();
 
         // Events
-        this.$dom.win.on('load', function() {
-            _self.layout();
-        }).on('resize', function() {
-            _self.layout();
-        })
         this.$dom.document.on('click', 'a[href="#"]', function(e) {
             e.preventDefault();
         });
@@ -214,18 +209,20 @@ class ST_Core {
                         x = e.clientX - dim.x - 0.5 * dim.width,
                         y = e.clientY - dim.y - 0.5 * dim.height;
                     jQuery(this).css('transform', 'translate(' + (x * 0.33) + 'px, '+ (y * 0.33) +'px) scale(1.1)');
-                    jQuery(this).on('mouseleave', function() {
-                        jQuery(this).removeAttr("style");
-                    });
                 }
+            }).on('mouseleave', this.cfg.cursorFollow, function() {
+                this.style.removeProperty('transform');
             });
         }
 
         // General Events
-        this.$dom.win.on('resize', function() {
-            _self.layout();
-        }).on('load', function() {
-            _self.layout();
+        let frame;
+        this.$dom.win.on('resize load', () => {
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = null;
+                this.layout();
+            });
         }).on('scroll', function() {
             // Scrolled Header Class
             if ( window.scrollY > _self.sizes.header ) {
@@ -340,9 +337,6 @@ class ST_Core {
         });
         if ( this.sap !== null ) {
             this.sap.layout();
-            setTimeout(function() {
-                _self.sap.layout();
-            }, 500, _self);
         }
         if ( this.scroll !== null ) {
             this.scroll.layout();

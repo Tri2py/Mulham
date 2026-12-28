@@ -209,12 +209,8 @@ class Bringer_Menu {
         });
 
         // Events
-        _core.$dom.win
-            .on('resize', function() {
-                _self.layout();
-                setTimeout(_self.layout(),100);
-            })
-            .on('load', this.layout());
+        this.layout();
+        _core.$dom.win.on('resize load', () => this.layout());
 
         // Create Mobile Menu
         this.mobile_menu = new Bringer_Mobile_Menu( this.$nav );
