@@ -17,15 +17,15 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://mulham.design/contact">
+    <link rel="canonical" href="https://mulham.vercel.app/contact">
 
     <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mulham.design/contact">
+    <meta property="og:url" content="https://mulham.vercel.app/contact">
     <meta property="og:title" content="Contact Mulham Ibrahim - Start a Project | Creative Developer & UI/UX Studio">
     <meta property="og:description" content="Get in touch with Mulham Ibrahim for creative web development, UI/UX design, brand identity systems, and digital strategy. Available worldwide for client work and consulting.">
-    <meta property="og:image" content="https://mulham.design/img/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://mulham.design/img/og-image.jpg">
+    <meta property="og:image" content="https://mulham.vercel.app/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://mulham.vercel.app/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,10 +35,10 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://mulham.design/contact">
+    <meta name="twitter:url" content="https://mulham.vercel.app/contact">
     <meta name="twitter:title" content="Contact Mulham Ibrahim - Start a Project | Creative Developer & UI/UX Studio">
     <meta name="twitter:description" content="Get in touch with Mulham Ibrahim for creative web development, UI/UX design, brand identity systems, and digital strategy. Available worldwide for client work and consulting.">
-    <meta name="twitter:image" content="https://mulham.design/img/og-image.jpg">
+    <meta name="twitter:image" content="https://mulham.vercel.app/og-image.jpg">
     <meta name="twitter:image:alt" content="Mulham Ibrahim - Creative Developer & Digital Experience Architect">
 
     <!-- Geographic and Language Tags -->
@@ -67,7 +67,7 @@
     <link type="text/css" rel="stylesheet" href="css/config.css">
     <link type="text/css" rel="stylesheet" href="css/libs.css">
     <link type="text/css" rel="stylesheet" href="css/style.css">
-    <link type="text/css" rel="stylesheet" href="css/responsive.css">
+    <link type="text/css" rel="stylesheet" href="css/responsive.css?v=2">
     <link type="text/css" rel="stylesheet" href="css/a11y.css">
 
     <!-- Phosphor Icons -->
@@ -77,14 +77,13 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
 <!-- Structured Data: Schema.org JSON-LD -->
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "@id": "https://mulham.design/contact#webpage",
-    "url": "https://mulham.design/contact",
+    "@id": "https://mulham.vercel.app/contact#webpage",
+    "url": "https://mulham.vercel.app/contact",
     "name": "Contact Mulham Ibrahim",
     "description": "Inquiry and project booking channel for Mulham Ibrahim.",
     "mainEntity": {
@@ -92,7 +91,7 @@
         "name": "Mulham Ibrahim",
         "email": "mulhamlol790@gmail.com",
         "jobTitle": "Creative Developer & Digital Experience Architect",
-        "url": "https://mulham.design/home"
+        "url": "https://mulham.vercel.app/home"
     },
     "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -101,13 +100,13 @@
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://mulham.design/home"
+                "item": "https://mulham.vercel.app/home"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Contact",
-                "item": "https://mulham.design/contact"
+                "item": "https://mulham.vercel.app/contact"
             }
         ]
     }
@@ -170,7 +169,7 @@
 
             /* Top spacing below floating mobile header */
             main#bringer-main {
-                padding-top: 24px !important;
+                padding-top: 92px !important;
             }
 
             /* Section title tightening */
@@ -206,6 +205,13 @@
                 font-size: 0.84rem !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
+            }
+
+            .social-chip,
+            .contact-pill-btn,
+            .copy-btn,
+            .inquiry-btn {
+                min-height: 44px;
             }
 
             /* Social chips wrap cleanly */
@@ -843,13 +849,13 @@
             <a href="/home" class="bringer-logo" style="text-decoration: none;">
                 <span style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; font-style: italic; letter-spacing: -0.02em; color: #fff;">Mulham<span style="color: var(--bringer-s-accent);">.</span></span>
             </a>
-            <a href="#" class="bringer-mobile-menu-toggler">
+            <button type="button" class="bringer-mobile-menu-toggler" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
                 <i class="bringer-menu-toggler-icon">
                     <span></span>
                     <span></span>
                     <span></span>
                 </i>
-            </a>
+            </button>
         </div>
     </header>
 
@@ -1111,8 +1117,8 @@
     <script src="js/lib/libs.js" defer></script>
     <script src="js/contact_form.js" defer></script>
     <script src="js/st-core.js" defer></script>
-    <script src="js/classes.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/classes.js?v=2" defer></script>
+    <script src="js/main.js?v=2" defer></script>
     <script>
         // Neutralize any sticky footer behavior permanently
         (function() {

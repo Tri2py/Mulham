@@ -1182,7 +1182,8 @@ jQuery(function ($) {
         }
 
         // Link Click Event
-        jQuery(document).on('click', 'a', function (e) {
+        jQuery(document).on('click', 'a[href]', function (e) {
+            if (e.isDefaultPrevented() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             if (this.getAttribute('href').indexOf('#') > -1 && this.getAttribute('href').length > 1) {
                 if (this.pathname === window.location.pathname && this.protocol === window.location.protocol && this.host === window.location.host) {
                     e.preventDefault();
@@ -1206,10 +1207,7 @@ jQuery(function ($) {
             }
         });
 
-        // Firefox Back Button Fix
-        window.onunload = function () { };
-
-        // Safari Back Button Fix
+        // Restore the page after back/forward navigation.
         jQuery(window).on('pageshow', function (event) {
             if (jQuery('body').hasClass('is-unloading')) {
                 location.reload();

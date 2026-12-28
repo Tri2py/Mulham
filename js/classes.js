@@ -266,13 +266,25 @@ class Bringer_Mobile_Menu {
             return false;
         }
         this.$body = jQuery('body');
-        this.$nav = jQuery('<nav class="bringer-mobile-nav"/>').appendTo(this.$body);
+        this.$nav = jQuery('<nav id="mobile-nav" class="bringer-mobile-nav" aria-label="Mobile" inert/>').appendTo(this.$body);
         if ( this.$el.parents('header').hasClass('is-frosted') ) {
             this.$nav.addClass('is-frosted');
         }
         this.$menu = jQuery('<ul class="bringer-mobile-menu"/>').appendTo(this.$nav);
         this.$el.children('ul').children().each(function() {
             jQuery(this).clone().appendTo(_self.$menu);
+        });
+        // Keep both galleries one tap away from any page on a phone.
+        const $contact = this.$menu.find('a[href="/contact"]').parent();
+        if (!this.$menu.find('a[href="/portfolio"]').length) {
+            $contact.before('<li><a href="/portfolio">Portfolio</a></li>');
+        }
+        $contact.before('<li><a href="/web-projects">Web Projects</a></li>');
+        this.$menu.find('a').each(function() {
+            if (this.pathname === location.pathname) {
+                this.setAttribute('aria-current', 'page');
+                this.parentElement.classList.add('current-menu-item');
+            }
         });
         this.$overlay = jQuery('<div class="bringer-mobile-menu-overlay"/>').appendTo(this.$body);
         this.$menu.find('a[href="#"]').each(function() {
@@ -284,13 +296,25 @@ class Bringer_Mobile_Menu {
             });
         });
 
-        // Events
-        jQuery('.bringer-mobile-menu-toggler').on('click', function() {
-            _self.$body.toggleClass('show-menu');
+        const toggle = document.querySelector('.bringer-mobile-menu-toggler');
+        const main = document.querySelector('main');
+        const setOpen = (open) => {
+            this.$body.toggleClass('show-menu', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            this.$nav[0].inert = !open;
+            if (main) main.inert = open;
+        };
+        toggle.addEventListener('click', () => setOpen(!this.$body.hasClass('show-menu')));
+        this.$overlay.on('click', () => setOpen(false));
+        this.$menu.on('click', 'a[href^="/"]', () => setOpen(false));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && this.$body.hasClass('show-menu')) {
+                setOpen(false);
+                toggle.focus({preventScroll: true});
+            }
         });
-        this.$overlay.on('click', function() {
-            _self.$body.removeClass('show-menu');
-        });
+        window.matchMedia('(max-width: 960px)').addEventListener('change', () => setOpen(false));
+        window.addEventListener('pageshow', () => setOpen(false));
     }
 }
 

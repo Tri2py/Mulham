@@ -1,4 +1,4 @@
-# robots.txt for mulham.design
+# robots.txt for mulham.vercel.app
 User-agent: *
 Allow: /
 
@@ -28,5 +28,5 @@ User-agent: OAI-SearchBot
 Allow: /
 
 # Sitemap & LLM context
-Sitemap: https://mulham.design/sitemap.xml
-LLMs-Txt: https://mulham.design/llms.txt
+Sitemap: https://mulham.vercel.app/sitemap.xml
+LLMs-Txt: https://mulham.vercel.app/llms.txt

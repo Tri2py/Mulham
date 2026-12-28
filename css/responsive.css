@@ -127,15 +127,15 @@
    =========== */
 @media only screen and (max-width: 960px) {
     .bringer-active-menu-ind,
-    .bringer-header-inner {
-        display: none;
+    #bringer-header .bringer-header-inner {
+        display: none !important;
     }
-    .bringer-mobile-header-inner {
-        display: flex;
+    #bringer-header .bringer-mobile-header-inner {
+        display: flex !important;
         min-height: 44px;
         justify-content: space-between;
         align-items: center;
-        padding: 15px 20px;
+        padding: 12px 0;
         width: 100%;
     }
     #bringer-header {
@@ -146,7 +146,9 @@
         max-width: none;
         border-radius: 25px;
     }
-    .bringer-mobile-menu-toggler {
+    button.bringer-mobile-menu-toggler {
+        padding: 0;
+        flex-shrink: 0;
         width: 44px;
         height: 44px;
         background: var(--bringer-s-accent);
@@ -223,9 +225,20 @@
         background-color: var(--bringer-s-heading);
     }
 
+    .bringer-mobile-header-inner .bringer-logo {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    html:has(body.show-menu), body.show-menu {
+        overflow: hidden !important;
+    }
+
     /* Mobile Menu Container */
     .bringer-mobile-nav {
         display: block;
+        overscroll-behavior: contain;
+        padding-bottom: env(safe-area-inset-bottom);
     }
     .show-menu .bringer-mobile-nav {
         transform: translate(0);
@@ -879,9 +892,6 @@
     .bringer-mobile-nav {
         max-width: 100%;
     }
-    .bringer-mobile-header-inner {
-        padding: 12px 15px;
-    }
     #bringer-header {
         left: 10px;
         right: 10px;
@@ -1470,16 +1480,10 @@
         z-index: 9999 !important;
     }
 
-    .bringer-header-inner {
-        display: none !important;
-    }
-
-    .bringer-mobile-header-inner {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        min-height: 38px !important;
+    .contact-footer-socials a,
+    .bringer-slider-nav.bringer-masked-content a {
+        min-width: 44px;
+        min-height: 44px;
     }
 
     /* Mobile Nav Drawer Overlay */
@@ -1521,7 +1525,7 @@
 
     
     /* Hide all flying/floating elements on mobile */
-    .glass-pill,
+    #awwwards-hero .glass-pill,
     .pill-1,
     .pill-2,
     .pill-3,
@@ -1537,40 +1541,27 @@
         animation: none !important;
     }
 
-    .hero-badge,
-    .vertical-text,
-    .pill-3 {
-        display: none !important;
-    }
-
-    /* Mobile Glass Pills */
-    .glass-pill {
-        font-size: 0.58rem !important;
-        padding: 6px 14px !important;
-        border-radius: 100px !important;
-        letter-spacing: 0.1em !important;
-    }
-
-    .pill-1 {
-        position: absolute !important;
-        top: 95px !important;
-        left: 16px !important;
-        animation: floatPill1 6s ease-in-out infinite alternate !important;
-    }
-
-    .pill-2 {
-        position: absolute !important;
-        top: 135px !important;
-        right: 16px !important;
-        animation: floatPill2 7s ease-in-out infinite alternate !important;
-    }
-
     /* Hero Typography */
+    main#bringer-main:has(#awwwards-hero) {
+        padding-top: 0;
+    }
+
+    #awwwards-hero {
+        min-height: 100svh !important;
+        padding: 110px 16px max(32px, env(safe-area-inset-bottom)) !important;
+        gap: clamp(24px, 5svh, 52px);
+    }
+
+    #awwwards-hero .hero-blend-text {
+        position: relative !important;
+        flex: 1;
+    }
+
     .hero-main-title {
         position: relative !important;
         transform: none !important;
-        margin: 40px 0 20px !important;
-        padding: 0 10px !important;
+        margin: auto 0 !important;
+        padding: 36px 10px !important;
         text-align: center !important;
     }
 
@@ -1611,8 +1602,8 @@
         left: auto !important;
         right: auto !important;
         width: 100% !important;
-        max-width: 320px !important;
-        margin: 0 auto 16px !important;
+        max-width: 360px !important;
+        margin: 0 auto !important;
         text-align: center !important;
         border-left: none !important;
         border-top: 1px solid rgba(140, 45, 246, 0.4) !important;
@@ -1620,7 +1611,7 @@
     }
 
     .hero-desc p {
-        font-size: 0.76rem !important;
+        font-size: 0.95rem !important;
         line-height: 1.55 !important;
         color: rgba(255, 255, 255, 0.7) !important;
         margin: 0 !important;
@@ -1633,9 +1624,9 @@
         right: auto !important;
         transform: none !important;
         margin: 0 auto !important;
-        width: 64px !important;
-        height: 64px !important;
-        font-size: 0.52rem !important;
+        width: 74px !important;
+        height: 74px !important;
+        font-size: 0.65rem !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         background: rgba(14, 8, 20, 0.9) !important;
@@ -1749,6 +1740,7 @@
     }
 
     #bringer-footer .glass-pill {
+        min-height: 48px;
         padding: 14px 28px !important;
         font-size: 0.78rem !important;
     }

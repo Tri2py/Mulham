@@ -17,15 +17,15 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://mulham.design/portfolio">
+    <link rel="canonical" href="https://mulham.vercel.app/portfolio">
 
     <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mulham.design/portfolio">
+    <meta property="og:url" content="https://mulham.vercel.app/portfolio">
     <meta property="og:title" content="Portfolio & Case Studies - Mulham Ibrahim | Creative Web & UI/UX Work">
     <meta property="og:description" content="Explore selected works by Mulham Ibrahim. High-performance digital products, immersive web applications, brand systems, and creative design case studies.">
-    <meta property="og:image" content="https://mulham.design/img/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://mulham.design/img/og-image.jpg">
+    <meta property="og:image" content="https://mulham.vercel.app/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://mulham.vercel.app/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,10 +35,10 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://mulham.design/portfolio">
+    <meta name="twitter:url" content="https://mulham.vercel.app/portfolio">
     <meta name="twitter:title" content="Portfolio & Case Studies - Mulham Ibrahim | Creative Web & UI/UX Work">
     <meta name="twitter:description" content="Explore selected works by Mulham Ibrahim. High-performance digital products, immersive web applications, brand systems, and creative design case studies.">
-    <meta name="twitter:image" content="https://mulham.design/img/og-image.jpg">
+    <meta name="twitter:image" content="https://mulham.vercel.app/og-image.jpg">
     <meta name="twitter:image:alt" content="Mulham Ibrahim - Creative Developer & Digital Experience Architect">
 
     <!-- Geographic and Language Tags -->
@@ -67,7 +67,7 @@
     <link type="text/css" rel="stylesheet" href="css/config.css">
     <link type="text/css" rel="stylesheet" href="css/libs.css">
     <link type="text/css" rel="stylesheet" href="css/style.css">
-    <link type="text/css" rel="stylesheet" href="css/responsive.css">
+    <link type="text/css" rel="stylesheet" href="css/responsive.css?v=2">
     <link type="text/css" rel="stylesheet" href="css/a11y.css">
     <!-- Universal Phosphor Icons (Cross-Browser Compatible) -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -75,14 +75,13 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
 <!-- Structured Data: Schema.org JSON-LD -->
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": "https://mulham.design/portfolio#webpage",
-    "url": "https://mulham.design/portfolio",
+    "@id": "https://mulham.vercel.app/portfolio#webpage",
+    "url": "https://mulham.vercel.app/portfolio",
     "name": "Portfolio & Case Studies - Mulham Ibrahim",
     "description": "Curated collection of digital experience projects and creative engineering.",
     "breadcrumb": {
@@ -92,13 +91,13 @@
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://mulham.design/home"
+                "item": "https://mulham.vercel.app/home"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Portfolio",
-                "item": "https://mulham.design/portfolio"
+                "item": "https://mulham.vercel.app/portfolio"
             }
         ]
     }
@@ -564,13 +563,13 @@
             <a href="/home" class="bringer-logo" style="text-decoration: none;">
                 <span style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; font-style: italic; letter-spacing: -0.02em; color: #fff;">Mulham<span style="color: var(--bringer-s-accent);">.</span></span>
             </a>
-            <a href="#" class="bringer-mobile-menu-toggler">
+            <button type="button" class="bringer-mobile-menu-toggler" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
                 <i class="bringer-menu-toggler-icon">
                     <span></span>
                     <span></span>
                     <span></span>
                 </i>
-            </a>
+            </button>
         </div>
     </header>
 
@@ -585,7 +584,7 @@
                     </div>
                     <div class="stg-col-4 stg-tp-col-8 stg-tp-offset-4 tp-align-right stg-m-col-9 stg-m-offset-3"
                        >
-                        <p>Explore a curated collection of projects , from branding systems and
+                        <p>Explore a curated collection of projects, from branding systems and
                             corporate websites to digital marketing campaigns and front-end development work.</p>
                     </div>
                 </div>
@@ -598,41 +597,48 @@
                         <div class="swiper-wrapper">
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/hero_creative_1.jpg" alt="Portfolio Work" width="1920"
-                                    height="1080">
+                                <picture>
+                                    <source type="image/webp" srcset="img/home/hero_creative_1.webp">
+                                    <img src="img/home/hero_creative_1.jpg" alt="Neon typography with violet shards" width="1024" height="1024" decoding="async">
+                                </picture>
                             </div>
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/hero_creative_2.jpg" alt="Portfolio Work" width="1920"
-                                    height="1080">
+                                <picture>
+                                    <source type="image/webp" srcset="img/home/hero_creative_2.webp">
+                                    <img src="img/home/hero_creative_2.jpg" alt="Floating interface elements and digital icons" width="1024" height="1024" decoding="async" loading="lazy">
+                                </picture>
                             </div>
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/hero_creative_3.jpg" alt="Portfolio Work" width="1920"
-                                    height="1080">
+                                <picture>
+                                    <source type="image/webp" srcset="img/home/hero_creative_3.webp">
+                                    <img src="img/home/hero_creative_3.jpg" alt="Futuristic character and interface design" width="1024" height="1024" decoding="async" loading="lazy">
+                                </picture>
                             </div>
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/hero_creative_4.jpg" alt="Portfolio Work" width="1920"
-                                    height="1080">
+                                <picture>
+                                    <source type="image/webp" srcset="img/home/hero_creative_4.webp">
+                                    <img src="img/home/hero_creative_4.jpg" alt="Abstract liquid chrome sculpture" width="1024" height="1024" decoding="async" loading="lazy">
+                                </picture>
                             </div>
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/services_web.jpg" alt="Portfolio Work" width="1920"
-                                    height="1080">
+                                <img src="img/home/home01-hero.jpg" alt="Geometric composition with orange light" width="1920" height="640" decoding="async" loading="lazy" style="aspect-ratio: 1; object-fit: cover;">
                             </div>
                             <!-- Slider Item -->
                             <div class="swiper-slide">
-                                <img src="img/home/services_branding.jpg" alt="Portfolio Work" width="1920" height="1080">
+                                <img src="img/home/home02-hero02.jpg" alt="Minimalist product study in warm tones" width="960" height="640" decoding="async" loading="lazy" style="aspect-ratio: 1; object-fit: cover;">
                             </div>
                         </div>
                     </div><!-- .bringer-slider -->
                     <!-- Masked Navigation -->
                     <div class="bringer-slider-nav bringer-masked-content at-bottom-right">
-                        <a href="#" class="bringer-slider-prev">
+                        <a href="#" class="bringer-slider-prev" aria-label="Previous artwork">
                             <i class="ph-bold ph-caret-left" style="font-size: 24px;"></i>
                         </a>
-                        <a href="#" class="bringer-slider-next">
+                        <a href="#" class="bringer-slider-next" aria-label="Next artwork">
                             <i class="ph-bold ph-caret-right" style="font-size: 24px;"></i>
                         </a>
                     </div>
@@ -696,7 +702,7 @@
                         <i class="ph-bold ph-x" style="font-size: 24px;"></i>
                     </button>
                     <div class="bringer-modal-image">
-                        <img src="" alt="Portfolio Image" id="modalImage">
+                        <img alt="Portfolio Image" id="modalImage">
                     </div>
                     <div class="bringer-modal-info">
                         <span class="bringer-modal-category" id="modalCategory"></span>
@@ -763,8 +769,8 @@
     <script src="js/lib/libs.js" defer></script>
     <script src="js/contact_form.js" defer></script>
     <script src="js/st-core.js" defer></script>
-    <script src="js/classes.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/classes.js?v=2" defer></script>
+    <script src="js/main.js?v=2" defer></script>
     <!-- High-Performance Reveal & Progress Bar -->
     <style>
         .reveal-on-scroll {

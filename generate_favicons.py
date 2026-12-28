@@ -1,10 +1,10 @@
-﻿import os
+import os
 from PIL import Image, ImageDraw, ImageFilter
 
 os.makedirs('img', exist_ok=True)
 
 # 1. Create SVG Favicon
-svg_content = \"\"\"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+svg_content = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0E051B"/>
@@ -40,7 +40,7 @@ svg_content = \"\"\"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512
   <polygon points="256,220 280,270 256,310 232,270" fill="#FFFFFF" opacity="0.95"/>
   <circle cx="256" cy="115" r="14" fill="#C084FC" filter="url(#glow)"/>
 </svg>
-\"\"\"
+"""
 
 with open('favicon.svg', 'w', encoding='utf-8') as f:
     f.write(svg_content)
@@ -110,7 +110,7 @@ icon_16.save('favicon.ico', format='ICO', sizes=[(16,16), (32,32), (48,48)], app
 icon_16.save('img/favicon.ico', format='ICO', sizes=[(16,16), (32,32), (48,48)], append_images=[icon_32, icon_48])
 print("Saved favicon.ico")
 
-manifest_content = \"\"\"{
+manifest_content = """{
   "name": "Mulham Ibrahim - Portfolio",
   "short_name": "Mulham",
   "description": "Creative Developer and Digital Experience Architect. UI/UX, Web Engineering, and Brand Systems.",
@@ -137,7 +137,7 @@ manifest_content = \"\"\"{
     }
   ]
 }
-\"\"\"
+"""
 with open('site.webmanifest', 'w', encoding='utf-8') as f:
     f.write(manifest_content)
 print("Created site.webmanifest")
@@ -169,7 +169,7 @@ og_draw.text((90, 250), "IBRAHIM", fill=(140, 45, 246, 255))
 og_draw.text((90, 370), "Digital Experience Architect & Creative Developer", fill=(255, 255, 255, 230))
 og_draw.text((90, 420), "Founder of Plasma Agency - UI/UX Design - Brand Identity - Web Engineering", fill=(180, 180, 190, 200))
 og_draw.line([(90, 480), (750, 480)], fill=(140, 45, 246, 80), width=1)
-og_draw.text((90, 515), "https://mulham.design", fill=(192, 132, 252, 255))
+og_draw.text((90, 515), "https://mulham.vercel.app", fill=(192, 132, 252, 255))
 og_draw.text((500, 515), "EST. 2026", fill=(120, 120, 140, 200))
 
 og_img_rgb = og_img.convert('RGB')

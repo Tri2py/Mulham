@@ -17,4 +17,4 @@
 
 ## Inquiries
 - **Email**: mulhamlol790@gmail.com
-- **Direct Form**: https://mulham.design/contact
+- **Direct Form**: https://mulham.vercel.app/contact
